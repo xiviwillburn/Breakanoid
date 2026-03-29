@@ -1,0 +1,6 @@
+snippets,here and there, were taken from SDL's wiki examples
+https://examples.libsdl.org/SDL3/
+you may also find some code fragments from some examples from this site
+https://lazyfoo.net/tutorials/SDL3/index.php
+file iteration from my own project
+https://github.com/xiviwillburn/BytesToFile/blob/main/BytesToFile.cpp

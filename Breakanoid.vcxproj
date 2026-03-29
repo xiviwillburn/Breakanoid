@@ -1,0 +1,253 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|Win32">
+            <Configuration>Debug</Configuration>
+            <Platform>Win32</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|Win32">
+            <Configuration>Release</Configuration>
+            <Platform>Win32</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Debug|x64">
+            <Configuration>Debug</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64">
+            <Configuration>Release</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+    </ItemGroup>
+    <ItemGroup>
+        <ClCompile Include="src\game.cpp" />
+        <ClCompile Include="src\GEngine\AudioEngine.cpp" />
+        <ClCompile Include="src\Managers\EntityManger.cpp" />
+        <ClCompile Include="src\Managers\InputManager.cpp" />
+        <ClCompile Include="src\Managers\LevelManager.cpp" />
+        <ClCompile Include="src\States\GameOverState.cpp" />
+        <ClCompile Include="src\States\GameState.cpp" />
+        <ClCompile Include="src\Managers\EventManager.cpp" />
+        <ClCompile Include="src\States\MenuState.cpp" />
+        <ClCompile Include="src\States\NextLevelState.cpp" />
+        <ClCompile Include="src\States\PauseState.cpp" />
+        <ClCompile Include="src\Systems\PlayerControlSystem.cpp" />
+        <ClCompile Include="src\Systems\RenderSystem.cpp" />
+        <ClCompile Include="src\Systems\System.cpp" />
+        <ClCompile Include="src\Utils\Clock.cpp" />
+        <ClCompile Include="src\Utils\GameContext.cpp" />
+        <ClCompile Include="src\Systems\Physics.cpp" />
+        <ClCompile Include="src\GEngine\GEngine.cpp" />
+        <ClCompile Include="src\main.cpp" />
+        <ClCompile Include="src\Managers\StateManager.cpp" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="resource.h" />
+        <ClInclude Include="src\Events\BallOut.h" />
+        <ClInclude Include="src\Events\Input\KeyboardEvents.h" />
+        <ClInclude Include="src\Events\LoadLevel.h" />
+        <ClInclude Include="src\Events\MirrorToggle.h" />
+        <ClInclude Include="src\Events\PowerUpPick.h" />
+        <ClInclude Include="src\Events\Quit.h" />
+        <ClInclude Include="src\game.h" />
+        <ClInclude Include="src\GEngine\AudioEngine.h" />
+        <ClInclude Include="src\Levels\Level.h" />
+        <ClInclude Include="src\Managers\EntityManger.h" />
+        <ClInclude Include="src\Managers\InputManager.h" />
+        <ClInclude Include="src\Managers\LevelManager.h" />
+        <ClInclude Include="src\States\GameOverState.h" />
+        <ClInclude Include="src\States\GameState.h" />
+        <ClInclude Include="src\Events\CollisionEvent.h" />
+        <ClInclude Include="src\Managers\EventManager.h" />
+        <ClInclude Include="src\Components\Ball.h" />
+        <ClInclude Include="src\Components\Brick.h" />
+        <ClInclude Include="src\States\MenuState.h" />
+        <ClInclude Include="src\States\NextLevelState.h" />
+        <ClInclude Include="src\States\PauseState.h" />
+        <ClInclude Include="src\Systems\PlayerControlSystem.h" />
+        <ClInclude Include="src\Systems\RenderSystem.h" />
+        <ClInclude Include="src\Utils\Clock.h" />
+        <ClInclude Include="src\Utils\GameConfig.h" />
+        <ClInclude Include="src\Utils\GameContext.h" />
+        <ClInclude Include="src\Systems\Physics.h" />
+        <ClInclude Include="src\Components\Entity.h" />
+        <ClInclude Include="src\Components\PhysicsBody.h" />
+        <ClInclude Include="src\Components\PowerUp.h" />
+        <ClInclude Include="src\Components\Transform.h" />
+        <ClInclude Include="src\GEngine\GEngine.h" />
+        <ClInclude Include="src\TypeAlias.h" />
+        <ClInclude Include="src\Utils\Screen.h" />
+        <ClInclude Include="src\Utils\Vault.h" />
+        <ClInclude Include="src\Utils\Vector2.h" />
+        <ClInclude Include="src\Systems\System.h" />
+        <ClInclude Include="src\Managers\StateManager.h" />
+        <ClInclude Include="src\States\State.h" />
+    </ItemGroup>
+    <ItemGroup>
+        <Image Include="breakanoid.ico" />
+    </ItemGroup>
+    <ItemGroup>
+        <ResourceCompile Include="Resources.rc" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="game.ini" />
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <VCProjectVersion>17.0</VCProjectVersion>
+        <Keyword>Win32Proj</Keyword>
+        <ProjectGuid>{5200650b-0f43-4b09-965c-0010944762fa}</ProjectGuid>
+        <RootNamespace>Breakanoid</RootNamespace>
+        <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+        <ConfigurationType>Application</ConfigurationType>
+        <UseDebugLibraries>true</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <EnableASAN>true</EnableASAN>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+        <ConfigurationType>Application</ConfigurationType>
+        <UseDebugLibraries>false</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <WholeProgramOptimization>true</WholeProgramOptimization>
+        <CharacterSet>Unicode</CharacterSet>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+        <ConfigurationType>Application</ConfigurationType>
+        <UseDebugLibraries>true</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <EnableASAN>true</EnableASAN>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+        <ConfigurationType>Application</ConfigurationType>
+        <UseDebugLibraries>false</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <WholeProgramOptimization>true</WholeProgramOptimization>
+        <CharacterSet>Unicode</CharacterSet>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <ImportGroup Label="ExtensionSettings">
+    </ImportGroup>
+    <ImportGroup Label="Shared">
+    </ImportGroup>
+    <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    </ImportGroup>
+    <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    </ImportGroup>
+    <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    </ImportGroup>
+    <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    </ImportGroup>
+    <PropertyGroup Label="UserMacros" />
+    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <AdditionalIncludeDirectories>.\include\SDL3-3.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+            <ExceptionHandling>Sync</ExceptionHandling>
+            <SupportJustMyCode>true</SupportJustMyCode>
+        </ClCompile>
+        <Link>
+            <SubSystem>Console</SubSystem>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <AdditionalLibraryDirectories>.\include\SDL3-3.4.2\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+            <AdditionalDependencies>SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+        </Link>
+        <PostBuildEvent>
+            <Command>xcopy /E /I /Y "$(ProjectDir)Levels" "$(TargetDir)levels"
+                xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets"
+                xcopy /Y /R "$(ProjectDir)include\SDL3-3.4.2\lib\x64\SDL3.dll" "$(TargetDir)"
+                xcopy /Y /R "$(ProjectDir)game.ini" "$(TargetDir)"
+            </Command>
+        </PostBuildEvent>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <FunctionLevelLinking>true</FunctionLevelLinking>
+            <IntrinsicFunctions>true</IntrinsicFunctions>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+            <AdditionalIncludeDirectories>.\include\SDL3-3.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+        </ClCompile>
+        <Link>
+            <SubSystem>Windows</SubSystem>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <AdditionalLibraryDirectories>.\include\SDL3-3.4.2\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+            <AdditionalDependencies>SDL3.lib;%(AdditionalDependencies)$(CoreLibraryDependencies);</AdditionalDependencies>
+        </Link>
+        <PostBuildEvent>
+            <Command>xcopy /E /I /Y "$(ProjectDir)Levels" "$(TargetDir)levels"
+                xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets"
+                xcopy /Y /R "$(ProjectDir)include\SDL3-3.4.2\lib\x64\SDL3.dll" "$(TargetDir)"
+                xcopy /Y /R "$(ProjectDir)game.ini" "$(TargetDir)"
+            </Command>
+        </PostBuildEvent>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <AdditionalIncludeDirectories>.\include\SDL3-3.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+            <ExceptionHandling>Sync</ExceptionHandling>
+            <SupportJustMyCode>true</SupportJustMyCode>
+        </ClCompile>
+        <Link>
+            <SubSystem>Console</SubSystem>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <AdditionalLibraryDirectories>.\include\SDL3-3.4.2\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+            <AdditionalDependencies>SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+        </Link>
+        <PostBuildEvent>
+            <Command>xcopy /E /I /Y "$(ProjectDir)Levels" "$(TargetDir)levels"
+                xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets"
+                xcopy /Y /R "$(ProjectDir)include\SDL3-3.4.2\lib\x64\SDL3.dll" "$(TargetDir)"
+                xcopy /Y /R "$(ProjectDir)game.ini" "$(TargetDir)"
+            </Command>
+        </PostBuildEvent>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <FunctionLevelLinking>true</FunctionLevelLinking>
+            <IntrinsicFunctions>true</IntrinsicFunctions>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+            <AdditionalIncludeDirectories>.\include\SDL3-3.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+        </ClCompile>
+        <Link>
+            <SubSystem>Windows</SubSystem>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <AdditionalLibraryDirectories>.\include\SDL3-3.4.2\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+            <AdditionalDependencies>SDL3.lib;%(AdditionalDependencies)$(CoreLibraryDependencies);</AdditionalDependencies>
+        </Link>
+        <PostBuildEvent>
+            <Command>xcopy /E /I /Y "$(ProjectDir)Levels" "$(TargetDir)levels"
+                xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets"
+                xcopy /Y /R "$(ProjectDir)include\SDL3-3.4.2\lib\x64\SDL3.dll" "$(TargetDir)"
+                xcopy /Y /R "$(ProjectDir)game.ini" "$(TargetDir)"
+            </Command>
+        </PostBuildEvent>
+    </ItemDefinitionGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <ImportGroup Label="ExtensionTargets">
+    </ImportGroup>
+</Project>
