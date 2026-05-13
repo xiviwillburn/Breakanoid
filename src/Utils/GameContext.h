@@ -1,16 +1,23 @@
 #pragma once
-#include "GameConfig.h"
+#include <vector>
+
+#include "Vault.h"
+#include "../Components/PhysicsBody.h"
+#include "../Components/Transform.h"
 #include "../Components/Ball.h"
 #include "../Components/Brick.h"
-#include "../Components/PhysicsBody.h"
 #include "../Components/PowerUp.h"
-#include "../Components/Transform.h"
-#include "../GEngine/AudioEngine.h"
 #include "../Levels/Level.h"
-#include "../Managers/EventManager.h"
-#include "../Managers/InputManager.h"
-#include "../Managers/StateManager.h"
-#include "../Utils/Vault.h"
+
+
+class EventManager;
+class GEngine;
+class InputManager;
+struct Screen;
+class StateManager;
+struct GameConfig;
+class AudioEngine;
+
 
 struct GameContext
 {

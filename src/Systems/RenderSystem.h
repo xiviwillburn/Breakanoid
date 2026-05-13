@@ -1,4 +1,6 @@
 ﻿#pragma once
+#include <cstdint>
+
 #include "System.h"
 
 struct UiData

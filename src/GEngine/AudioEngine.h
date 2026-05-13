@@ -70,7 +70,7 @@ class AudioEngine
     std::vector<AudioObject> _sounds;
 public:
     AudioEngine() = default;
-    ~AudioEngine() = default;
+    ~AudioEngine();
 
     AudioEngine(const AudioEngine&) = delete;
     AudioEngine& operator=(const AudioEngine&) = delete;
@@ -80,7 +80,4 @@ public:
     void Update();
     void PlayOne(SOUND_TYPE sound);
     int Init();
-    void Close() const;
-
-    bool enabled{true};
 };

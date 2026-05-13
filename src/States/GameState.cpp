@@ -1,4 +1,7 @@
 #include "GameState.h"
+
+#include "../Utils/GameContext.h"
+#include "../Utils/Vault.h"
 #include "GameOverState.h"
 #include "MenuState.h"
 #include "NextLevelState.h"
@@ -8,12 +11,22 @@
 #include "../Events/LoadLevel.h"
 #include "../Events/MirrorToggle.h"
 #include "../Events/PowerUpPick.h"
+#include "../Components/Brick.h"
+#include "../Components/PhysicsBody.h"
+#include "../Components/PowerUp.h"
+#include "../Components/Transform.h"
+#include "../GEngine/AudioEngine.h"
+#include "../Managers/EventManager.h"
+#include "../Managers/InputManager.h"
+#include "../Managers/StateManager.h"
+#include "../Events/Input/KeyboardEvents.h"
 
-GameState::GameState(GameContext& gc/*, StateManager& sm*/) : _gameContext{gc}, /*_stateMan{sm},*/
-                                                              _physics(_gameContext),
-                                                              _playerControl(_gameContext), _render(_gameContext),
-                                                              _levelManager(_gameContext, _entityManger),
-                                                              _entityManger(_gameContext)
+
+
+GameState::GameState(GameContext& gc) : _gameContext{gc}, _physics(_gameContext),
+                                        _playerControl(_gameContext), _render(_gameContext),
+                                        _levelManager(_gameContext, _entityManger),
+                                        _entityManger(_gameContext)
 {
 }
 
@@ -23,12 +36,14 @@ void GameState::Init()
 
     _unbinds.push(_gameContext.eventDispatcher.Subscribe<CollisionEvent>([&](const CollisionEvent& e)
     {
+        
         if (_gameContext.bricks.Contains(e.B))
         {
+            const auto brick{_gameContext.bricks.Get(e.B)};
             _gameContext.audioEngine.PlayOne(SND_BRICK_BREAK);
-            if (--_gameContext.bricks.Get(e.B)->hp == 0)
+            if (--brick->hp == 0)
             {
-                if (_gameContext.bricks.Get(e.B)->surprise > 0)
+                if (brick->surprise > 0)
                 {
                     _levelManager.CreatePowerUp(_gameContext.transforms.Get(e.B)->Rect);
                 }
@@ -61,9 +76,9 @@ void GameState::Init()
             }
             else
             {
-                _gameContext.bricks.Get(e.B)->color.r /= 2;
-                _gameContext.bricks.Get(e.B)->color.g /= 2;
-                _gameContext.bricks.Get(e.B)->color.b /= 2;
+                brick->color.r *= 0.5f;
+                brick->color.g *= 0.5f;
+                brick->color.b *= 0.5f;
             }
         }
     }));
@@ -166,16 +181,7 @@ void GameState::Init()
             _gameContext.stateManager.PushState<GameOverState>(_gameContext, _levelManager.points, true);
         }
     }));
-    // nothing...
-    _unbinds.push(_gameContext.eventDispatcher.Subscribe<Key4>([&](const Key4& e)
-    {
-        if (!_cheatsEnabled) return;
-    }));
-    // nothing...
-    _unbinds.push(_gameContext.eventDispatcher.Subscribe<Key5>([&](const Key5& e)
-    {
-        if (!_cheatsEnabled) return;
-    }));
+
     // spawn ball
     _unbinds.push(_gameContext.eventDispatcher.Subscribe<M1Click>([&](const M1Click& e)
     {

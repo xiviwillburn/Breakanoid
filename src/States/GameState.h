@@ -1,8 +1,10 @@
 #pragma once
+#include <functional>
+#include <queue>
+
 #include "State.h"
 #include "../Managers/EntityManger.h"
 #include "../Managers/LevelManager.h"
-#include "../Utils/GameContext.h"
 #include "../Systems/Physics.h"
 #include "../Systems/PlayerControlSystem.h"
 #include "../Systems/RenderSystem.h"

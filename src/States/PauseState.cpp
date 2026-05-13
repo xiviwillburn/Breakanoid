@@ -1,6 +1,13 @@
 ﻿#include "PauseState.h"
-#include "../Utils/GameContext.h"
+
+#include <SDL3/SDL_render.h>
+
 #include "../Events/Input/KeyboardEvents.h"
+#include "../GEngine/GEngine.h"
+#include "../Managers/EventManager.h"
+#include "../Managers/InputManager.h"
+#include "../Utils/GameContext.h"
+#include "../Utils/Screen.h"
 
 PauseState::PauseState(GameContext& gc) : _gameContext{gc}
 {
@@ -17,8 +24,8 @@ void PauseState::Init()
 void PauseState::Run()
 {
     constexpr int charsInPoints{6 * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE};
-    _gameContext.gEngine.DrawText((_gameContext.screen.screenWidth - charsInPoints) / 2,
-                                  _gameContext.screen.screenHeight / 2, "PAUSED");
+    _gameContext.gEngine.DrawText(static_cast<float>(_gameContext.screen.screenWidth - charsInPoints) * 0.5f,
+                                  static_cast<float>(_gameContext.screen.screenHeight) * 0.5f, "PAUSED");
     _gameContext.gEngine.Render();
     _gameContext.inputManager.HandleEvents();
     _gameContext.eventDispatcher.Digest();

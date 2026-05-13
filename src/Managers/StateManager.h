@@ -1,13 +1,13 @@
 #pragma once
+#include <list>
 #include <memory>
-#include <vector>
 
 #include "../States/State.h"
 
 class StateManager
 {
 public:
-    std::vector<std::unique_ptr<State>> stateStack{};
+    std::list<std::unique_ptr<State>> stateStack{};
 
     template <typename S, typename... Args>
     void PushState(Args&&... args)

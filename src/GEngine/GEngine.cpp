@@ -1,10 +1,19 @@
-#include <SDL3/SDL.h>
-#include <iostream>
 #include "GEngine.h"
+
+#include <iostream>
+#include <SDL3/SDL.h>
+
+#include "../Utils/Screen.h"
 
 
 GEngine::GEngine() : _window{nullptr}, _renderer{nullptr}
 {
+}
+
+GEngine::~GEngine()
+{
+    SDL_DestroyRenderer(_renderer);
+    SDL_DestroyWindow(_window);
 }
 
 int GEngine::Init(Screen screen)
@@ -32,12 +41,6 @@ int GEngine::Init(Screen screen)
         return 1;
     }
     return 0;
-}
-
-void GEngine::Close()
-{
-    SDL_DestroyRenderer(_renderer);
-    SDL_DestroyWindow(_window);
 }
 
 void GEngine::DrawText(const float x, const float y, const char* text, Color color, float scale)

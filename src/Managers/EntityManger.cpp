@@ -1,5 +1,15 @@
 ﻿#include "EntityManger.h"
 
+#include "../Components/Ball.h"
+#include "../Components/Brick.h"
+#include "../Components/PhysicsBody.h"
+#include "../Components/PowerUp.h"
+#include "../Components/Transform.h"
+#include "../Managers/EventManager.h"
+#include "../Utils/GameConfig.h"
+#include "../Utils/GameContext.h"
+#include "../Utils/Screen.h"
+
 Entity EntityManger::CreateBrick()
 {
     const Entity brick{GetNextId()};
@@ -17,9 +27,10 @@ Entity EntityManger::CreateBall()
     const Entity ball{GetNextId()};
     //_gameContext.entities.push_back(ball);
     _gameContext.rigidBodies.Add(ball, {});
-    _gameContext.rigidBodies.Get(ball)->velocity.x = _gameContext.gameConfig.ballSpeed.x;
-    _gameContext.rigidBodies.Get(ball)->velocity.y = _gameContext.gameConfig.ballSpeed.y;
-    _gameContext.rigidBodies.Get(ball)->flags = CIRCLE | ISENABLED;
+    const auto ballRb{_gameContext.rigidBodies.Get(ball)};
+    ballRb->velocity.x = _gameContext.gameConfig.ballSpeed.x;
+    ballRb->velocity.y = _gameContext.gameConfig.ballSpeed.y;
+    ballRb->flags = CIRCLE | ISENABLED;
     _gameContext.transforms.Add(ball, {});
     _gameContext.transforms.Get(ball)->Rect.w = _gameContext.gameConfig.ballSize;
     _gameContext.transforms.Get(ball)->Rect.h = _gameContext.gameConfig.ballSize;
@@ -30,8 +41,8 @@ Entity EntityManger::CreateBall()
 Entity EntityManger::CreatePlayer()
 {
     SDL_FRect rect{
-        (float)_gameContext.screen.screenWidth / 2 - _gameContext.gameConfig.playerSize.x / 2,
-        (float)_gameContext.screen.screenHeight - 30,
+        static_cast<float>(_gameContext.screen.screenWidth) / 2 - _gameContext.gameConfig.playerSize.x / 2,
+        static_cast<float>(_gameContext.screen.screenHeight) - 30,
         _gameContext.gameConfig.playerSize.x,
         _gameContext.gameConfig.playerSize.y
     };
@@ -64,5 +75,5 @@ void EntityManger::CreateBounds()
     //_gameContext.entities.push_back(bound);
     _gameContext.rigidBodies.Add(bound, {});
     _gameContext.rigidBodies.Get(bound)->flags = RECTANGLE | ISENABLED;
-    _gameContext.transforms.Add(bound, {0, 0, (float)_gameContext.screen.screenWidth, (float)_gameContext.screen.paddingTop});
+    _gameContext.transforms.Add(bound, {0, 0, static_cast<float>(_gameContext.screen.screenWidth), static_cast<float>(_gameContext.screen.paddingTop)});
 }

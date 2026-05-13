@@ -1,5 +1,8 @@
 #pragma once
 #include "System.h"
+#include <functional>
+
+struct GameContext;
 
 class Physics final : System
 {

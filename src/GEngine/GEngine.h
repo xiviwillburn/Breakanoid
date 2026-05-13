@@ -1,7 +1,7 @@
 #pragma once
+#include <cstdint>
 
-#include "../Utils/Screen.h"
-
+struct Screen;
 struct SDL_FRect;
 struct SDL_Window;
 struct SDL_Renderer;
@@ -23,14 +23,13 @@ class GEngine
 {
 public:
     GEngine();
-    ~GEngine() = default;
+    ~GEngine();
     GEngine(const GEngine&) = delete;
     GEngine& operator=(const GEngine&) = delete;
     GEngine(GEngine&&) = delete;
     GEngine& operator=(GEngine&&) = delete;
 
     int Init(Screen screen);
-    void Close();
 
     void DrawText(float x, float y, const char* text, Color color = {255, 255, 255}, float scale = 1);
     void DrawTextFloat(float x, float y, const char* text, float r, float g, float b, float scale = 1);

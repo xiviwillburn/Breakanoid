@@ -1,5 +1,15 @@
 ﻿#include "LevelManager.h"
+#include "../Components/Brick.h"
+#include "../Components/PhysicsBody.h"
+#include "../Components/PowerUp.h"
+#include "../Components/Transform.h"
 #include "../Events/MirrorToggle.h"
+#include "../GEngine/AudioEngine.h"
+#include "../Levels/Level.h"
+#include "../Managers/EventManager.h"
+#include "../Utils/GameContext.h"
+#include "../Utils/Screen.h"
+#include "../Utils/Vault.h"
 
 void LevelManager::GenerateLevel(int lvl)
 {
@@ -93,7 +103,7 @@ void LevelManager::CreatePowerUp(const SDL_FRect& pos)
 void LevelManager::QuickBuild()
 {
     constexpr int cols{20};
-    const float brickWidth{(float)_gameContext.screen.screenWidth / (float)cols};
+    const float brickWidth{static_cast<float>(_gameContext.screen.screenWidth) / static_cast<float>(cols)};
     constexpr float brickHeight{20};
     float xCursor{0};
     float yCursor{0};
@@ -113,8 +123,8 @@ void LevelManager::CustomBuild(int lvl)
     // g: has 2 hp
     // b: has power up
     constexpr int cols{20};
-    float topPadding{(float)_gameContext.screen.paddingTop};
-    const float brickWidth{(float)_gameContext.screen.screenWidth / (float)cols};
+    float topPadding{static_cast<float>(_gameContext.screen.paddingTop)};
+    const float brickWidth{static_cast<float>(_gameContext.screen.screenWidth) / static_cast<float>(cols)};
     constexpr float brickHeight{20};
     float xCursor{0};
     float yCursor{0};
@@ -135,16 +145,18 @@ void LevelManager::CustomBuild(int lvl)
 
 void LevelManager::InitBrick(uint8_t type, float x, float y, float w, float h)
 {
-    const Entity brick = _entityManger.CreateBrick();
-    _gameContext.bricks.Get(brick)->color.r += 2 * y;
-    _gameContext.bricks.Get(brick)->color.g += 2 * y;
-    _gameContext.bricks.Get(brick)->color.b += 2 * y;
-    _gameContext.bricks.Get(brick)->hp = (type & BRICK_HARD) > 0 ? 2 : 1;
-    _gameContext.bricks.Get(brick)->surprise = (type & BRICK_POWER_UP) > 0 ? 1 : 0;
-    _gameContext.transforms.Get(brick)->Rect.x = x;
-    _gameContext.transforms.Get(brick)->Rect.y = y + _gameContext.screen.paddingTop;
-    _gameContext.transforms.Get(brick)->Rect.w = w;
-    _gameContext.transforms.Get(brick)->Rect.h = h;
+    const Entity brickE = _entityManger.CreateBrick();
+    const auto brick{ _gameContext.bricks.Get(brickE) };
+    brick->color.r += 2 * y;
+    brick->color.g += 2 * y;
+    brick->color.b += 2 * y;
+    brick->hp = (type & BRICK_HARD) > 0 ? 2 : 1;
+    brick->surprise = (type & BRICK_POWER_UP) > 0 ? 1 : 0;
+    const auto brickT{ _gameContext.transforms.Get(brickE) };
+    brickT->Rect.x = x;
+    brickT->Rect.y = y + _gameContext.screen.paddingTop;
+    brickT->Rect.w = w;
+    brickT->Rect.h = h;
 }
 
 void LevelManager::SpawnDeathCatcher()
@@ -161,10 +173,11 @@ void LevelManager::SpawnDeathCatcher()
     else
     {
         deathCatcher = _entityManger.CreateBrick();
-        _gameContext.transforms.Get(deathCatcher)->Rect.h = 10;
-        _gameContext.transforms.Get(deathCatcher)->Rect.w = _gameContext.screen.screenWidth;
-        _gameContext.transforms.Get(deathCatcher)->Rect.x = 0;
-        _gameContext.transforms.Get(deathCatcher)->Rect.y = _gameContext.screen.screenHeight - 15;
+        const auto dc{_gameContext.transforms.Get(deathCatcher)};
+        dc->Rect.h = 10;
+        dc->Rect.w = (_gameContext.screen.screenWidth);
+        dc->Rect.x = 0;
+        dc->Rect.y = (_gameContext.screen.screenHeight) - 15;
         _gameContext.bricks.Get(deathCatcher)->hp = 3;
         _gameContext.bricks.Get(deathCatcher)->color = {0, 255, 255};
     }
@@ -174,7 +187,7 @@ void LevelManager::SpawnExtraBall()
 {
     const Entity ball = _entityManger.CreateBall();
     _gameContext.transforms.Get(ball)->Rect.x = _gameContext.transforms.Get(_gameContext.player)->Rect.x + _gameContext.
-        transforms.Get(_gameContext.player)->Rect.w / 2;
+        transforms.Get(_gameContext.player)->Rect.w *0.5f;
     _gameContext.transforms.Get(ball)->Rect.y = _gameContext.transforms.Get(_gameContext.player)->Rect.y;
     balls++;
 }

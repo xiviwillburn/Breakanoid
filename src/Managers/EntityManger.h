@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "../TypeAlias.h"
-#include "../Utils/GameContext.h"
+
+struct GameContext;
 
 class EntityManger
 {

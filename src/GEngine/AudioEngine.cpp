@@ -1,17 +1,23 @@
 ﻿#include "AudioEngine.h"
 #include <filesystem>
 #include <iostream>
+#include <ranges>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_oldnames.h>
 
 
+AudioEngine::~AudioEngine()
+{
+    for (auto& audio : _soundBank.data | std::views::values)
+    {
+        SDL_free(audio.audio);
+    } 
+    SDL_CloseAudioDevice(_audioDevice);
+}
+
 void AudioEngine::Update()
 {
-    if (!enabled)
-    {
-        return;
-    }
     Uint8 buffer[4096 * 4]{}; // arbitrary buffer size, found this with trial and error
     Uint32 total{0}; // make sure we don't pass garbage
     while (SDL_GetAudioStreamAvailable(_stream) < sizeof(buffer))
@@ -67,15 +73,13 @@ int AudioEngine::Init()
     }
 
     _audioDevice = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &_spec);
-    SDL_BindAudioStream(_audioDevice, _stream);
+    _stream = SDL_CreateAudioStream(&_spec, &_spec);
 
     if (_audioDevice == 0)
     {
         std::cerr << "Couldn't open audio device: " << SDL_GetError() << std::endl;
         return 1;
     }
-
-    _stream = SDL_CreateAudioStream(&_spec, &_spec);
 
     if (!_stream)
     {
@@ -117,10 +121,4 @@ int AudioEngine::Init()
         _soundBank.data[pair.second].length = wavLen;
     }
     return 0;
-}
-
-void AudioEngine::Close() const
-{
-    SDL_DestroyAudioStream(_stream);
-    SDL_CloseAudioDevice(_audioDevice);
 }

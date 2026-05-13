@@ -1,9 +1,16 @@
 #include "Physics.h"
 
+#include <SDL3/SDL_rect.h>
 #include "../Events/BallOut.h"
 #include "../Events/CollisionEvent.h"
 #include "../Events/MirrorToggle.h"
 #include "../Events/PowerUpPick.h"
+#include "../GEngine/AudioEngine.h"
+#include "../Managers/EventManager.h"
+#include "../Utils/GameConfig.h"
+#include "../Utils/GameContext.h"
+#include "../Utils/Screen.h"
+
 
 Physics::Physics(GameContext& gc): System(gc)
 {
@@ -15,7 +22,7 @@ Physics::Physics(GameContext& gc): System(gc)
 
 void Physics::Update(float deltaTime)
 {
-    const SDL_FRect bounds{0, 0, (float)_gameContext.screen.screenWidth, (float)_gameContext.screen.screenHeight};
+    const SDL_FRect bounds{0, 0, static_cast<float>(_gameContext.screen.screenWidth), static_cast<float>(_gameContext.screen.screenHeight)};
 
     const auto& entities{_gameContext.rigidBodies.entities};
     auto& transforms{_gameContext.transforms};

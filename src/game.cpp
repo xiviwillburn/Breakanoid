@@ -1,11 +1,21 @@
 ﻿#include "game.h"
 
 #include <filesystem>
+#include <SDL3/SDL_init.h>
 
 #include "Events/Quit.h"
+#include "Events/Input/KeyboardEvents.h"
+#include "Levels/Level.h"
 #include "Managers/StateManager.h"
 #include "States/GameState.h"
 #include "States/MenuState.h"
+#include "Utils/Screen.h"
+
+Game::~Game()
+{
+    _gameContext.ClearEntities();
+    SDL_Quit();
+}
 
 void Game::Start()
 {
@@ -13,7 +23,6 @@ void Game::Start()
     {
         GameRun();
     }
-    GameClose();
 }
 
 bool Game::GameInit()
@@ -21,10 +30,10 @@ bool Game::GameInit()
     GetConfig();
     GetLevels();
 
-    _screen.paddingTop = _config.screenVBounds.x;
-    _screen.playableBounds.y = (int)_config.screenVBounds.x;
-    _screen.screenWidth = (int)_config.screenSize.x;
-    _screen.screenHeight = (int)_config.screenSize.y;
+    _screen.paddingTop = static_cast<int>(_config.screenVBounds.x);
+    _screen.playableBounds.y = _config.screenVBounds.x;
+    _screen.screenWidth = static_cast<int>(_config.screenSize.x);
+    _screen.screenHeight = static_cast<int>(_config.screenSize.y);
     _graphicsEngine.bgColor = _config.bgColor;
 
     if (_graphicsEngine.Init(_screen))
@@ -35,8 +44,7 @@ bool Game::GameInit()
     if (_audioEngine.Init())
     {
         std::cerr << "Failed to init Audio Engine :c" << std::endl;
-        // return false;    // not critical, we can go on without it
-        _audioEngine.enabled = false;
+        return false;    
     }
     _gameContext.Init();
     return true;
@@ -45,7 +53,7 @@ bool Game::GameInit()
 bool Game::GetConfig()
 {
     if (!std::filesystem::exists(INI_FILE) || std::filesystem::is_directory(INI_FILE)) return false;
-    void* data = nullptr;
+    void* data{};
     size_t size = 0;
 
     data = SDL_LoadFile(INI_FILE, &size);
@@ -55,7 +63,7 @@ bool Game::GetConfig()
         std::cerr << "Failed to load game.ini!: " << SDL_GetError() << std::endl;
         return false;
     }
-    std::string content((char*)data, size);
+    const std::string content(static_cast<char*>(data), size);
     SDL_free(data);
 
     std::unordered_map<std::string, std::string> config;
@@ -94,7 +102,7 @@ bool Game::GetLevels()
     _gameContext.levels.reserve(amount);
     for (const auto& directoryEntry : std::filesystem::directory_iterator(LEVELS_DIR))
     {
-        // std::cout << dir_entry.path().filename().string() << std::endl;
+
         SDL_Surface* surface = SDL_LoadBMP(directoryEntry.path().string().c_str());
         if (!surface)
         {
@@ -124,13 +132,12 @@ bool Game::GetLevels()
                     _gameContext.levels.back().bricks[iterator] |= BRICK_ACTIVE;
                 if (g > 0)
                     _gameContext.levels.back().bricks[iterator] |= BRICK_HARD;
-                // if(b > 0)
-                //     _gameContext.levels.back().bricks[iterator] += 1;
 
                 iterator++;
             }
         }
         SDL_UnlockSurface(surface);
+        SDL_DestroySurface(surface);
     }
 
     return !_gameContext.levels.empty();
@@ -148,15 +155,6 @@ void Game::GameRun()
         _stateManager.quit = true;
     });
 
-    _eventManager.Subscribe<Key4>([&](const Key4&)
-    {
-        //_audioEngine.PlayOne();
-    });
-
-    _eventManager.Subscribe<Key5>([&](const Key5&)
-    {
-        _audioEngine.PlayOne(SND_BRICK_BREAK);
-    });
 
     while (_stateManager.IsActive())
     {
@@ -166,13 +164,6 @@ void Game::GameRun()
     }
 }
 
-void Game::GameClose()
-{
-    _audioEngine.Close();
-    _graphicsEngine.Close();
-    _gameContext.ClearEntities();
-    SDL_Quit();
-}
 
 void Game::SetUpConfig(std::unordered_map<std::string, std::string>& config)
 {

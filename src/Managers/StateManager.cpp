@@ -7,14 +7,11 @@ void StateManager::Update() noexcept
     const auto& currentState{stateStack.back()};
     if (currentState && currentState->IsRunning() && !wantsToGoBack)
     {
+        currentState->Run();
         if (currentState->IsSoftState() && stateStack.size() > 1)
         {
-            stateStack[stateStack.size() - 2]->Run();
+            std::prev(stateStack.end(), 2)->get()->Run();
         }
-        // the current state runs last so it renders the screen over the previous
-        // also BE WARY: if for whatever reason the previous state pushes a new state
-        // then "currentState" is very likely to get invalidated due to std::vector resize
-        currentState->Run();
     }
     else
     {

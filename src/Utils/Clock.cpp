@@ -10,5 +10,5 @@ float Clock::GetDeltaTime()
     }
     _prevFrame = _thisFrame;
     _thisFrame = SDL_GetTicks();
-    return (_thisFrame - _prevFrame) / 1000.f;
+    return static_cast<float>(_thisFrame - _prevFrame) / 1000.f;
 }

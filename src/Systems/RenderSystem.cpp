@@ -2,6 +2,14 @@
 
 #include <format>
 
+#include "../Components/Brick.h"
+#include "../Components/PhysicsBody.h"
+#include "../Components/PowerUp.h"
+#include "../Components/Transform.h"
+#include "../Utils/GameConfig.h"
+#include "../Utils/GameContext.h"
+#include "../Utils/Screen.h"
+
 void RenderSystem::Update(float deltaTime)
 {
     for (const auto& e : _gameContext.rigidBodies.entities)
@@ -63,18 +71,18 @@ void RenderSystem::Update(float deltaTime)
 
 void RenderSystem::UpdateUi(UiData data)
 {
-    std::string points{std::format("points {}", data.points)};
-    int pointsLenght{(int)points.length()};
+    const std::string points{std::format("points {}", data.points)};
+    float pointsLenght{static_cast<float>(points.length())};
     if (pointsLenght < 10) pointsLenght = 10;
-    int charsInPoints{pointsLenght * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE};
-    std::string lives{std::format("lives {}", data.lives)};
-    Color color = data.lives > 1 ? Color{255, 255, 255} : Color{255, 63, 0};
+    float charsInPoints{pointsLenght * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE};
+    const std::string lives{std::format("lives {}", data.lives)};
+    const Color color = data.lives > 1 ? Color{255, 255, 255} : Color{255, 63, 0};
     _gameContext.gEngine.DrawText(10, 5, lives.c_str(), color);
-    _gameContext.gEngine.DrawText(_gameContext.screen.screenWidth - charsInPoints - 10, 5, points.c_str());
+    _gameContext.gEngine.DrawText(static_cast<float>(_gameContext.screen.screenWidth) - charsInPoints - 10, 5, points.c_str());
     if (data.hint)
     {
-        int centered{(_gameContext.screen.screenWidth - 31 * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) / 2};
-        _gameContext.gEngine.DrawText(centered, 3 * _gameContext.screen.screenHeight / 4,
+        const float centered{static_cast<float>(_gameContext.screen.screenWidth - 31 * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) * 0.5f};
+        _gameContext.gEngine.DrawText(centered, 3 * static_cast<float>(_gameContext.screen.screenHeight) * 0.25f,
             "Press [SPACE] to launch a ball!");
     }
     if (data.cheats)
@@ -85,6 +93,6 @@ void RenderSystem::UpdateUi(UiData data)
 
 void RenderSystem::DrawCheatHint()
 {
-    int pos{(_gameContext.screen.screenWidth / 2 - 15 * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) / 2};
-    _gameContext.gEngine.DrawText(pos, 5, "CHEATS ENABLED!");
+    const float pos{(static_cast<float>(_gameContext.screen.screenWidth) * 0.5f - 15 * SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) * 0.5f};
+    _gameContext.gEngine.DrawText((pos), 5, "CHEATS ENABLED!");
 }

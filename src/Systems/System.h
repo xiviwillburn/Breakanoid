@@ -1,5 +1,6 @@
 #pragma once
-#include "../Utils/GameContext.h"
+
+struct GameContext;
 
 class System
 {

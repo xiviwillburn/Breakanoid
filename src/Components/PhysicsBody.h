@@ -15,13 +15,7 @@ enum PhysicsBodyFlags : uint8_t
 
 struct PhysicsBody
 {
-    // Entity owner;
     Vector2 velocity{};
     uint8_t flags{ISENABLED};
     uint8_t collisionMatrix{NONE};
-
-    // PhysicsBody(Entity id) : owner{id}
-    // {
-    // };
-    // friend bool operator==(const PhysicsBody& lhs, const PhysicsBody& rhs) { return lhs.owner == rhs.owner; }
 };

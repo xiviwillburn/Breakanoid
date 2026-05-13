@@ -1,6 +1,9 @@
 ﻿#pragma once
 #include "System.h"
-#include "../Events/Input/KeyboardEvents.h"
+#include "../Utils/GameContext.h"
+#include "../Managers/InputManager.h"
+
+
 
 class PlayerControlSystem final : public System
 {

@@ -5,8 +5,10 @@
 #include "GEngine/GEngine.h"
 #include "Managers/EventManager.h"
 #include "Managers/InputManager.h"
+#include "Managers/StateManager.h"
 #include "Utils/GameConfig.h"
 #include "Utils/GameContext.h"
+#include "Utils/Screen.h"
 
 class Game
 {
@@ -15,7 +17,7 @@ public:
     {
     }
 
-    ~Game() = default;
+    ~Game();
 
     void Start();
 private:
@@ -23,7 +25,6 @@ private:
     bool GetConfig();
     bool GetLevels();
     void GameRun();
-    void GameClose();
     void SetUpConfig(std::unordered_map<std::string, std::string>& config);
 
     AudioEngine _audioEngine;

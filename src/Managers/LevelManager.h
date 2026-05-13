@@ -1,6 +1,9 @@
 ﻿#pragma once
 #include "EntityManger.h"
-#include "../Utils/GameContext.h"
+#include "../Components/PowerUp.h"
+
+struct GameContext;
+struct SDL_FRect;
 
 class LevelManager
 {

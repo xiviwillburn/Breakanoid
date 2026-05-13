@@ -63,6 +63,10 @@ struct Vault
 
     void Remove(Entity e)
     {
+        if (e >= entityToComponent.size())
+        {
+            return;
+        }
         int i = entityToComponent[e];
         int last = components.size() - 1;
 
